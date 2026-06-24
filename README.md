@@ -140,7 +140,11 @@ node scripts/build_web.mjs
 cd web && python3 -m http.server 8080
 # open http://localhost:8080 — pick a member, enter a recipient, prove in-browser
 ```
-The page generates the Groth16 proof entirely client-side (your secrets never leave the tab) and prints a ready-to-run `stellar contract invoke claim …` command.
+The page generates the Groth16 proof entirely client-side (your secrets never leave the tab). You can then either:
+- **Submit with Freighter** — click *Connect Freighter wallet* (requires the [Freighter](https://www.freighter.app/) extension on testnet), which auto-fills your address as the recipient; *Generate proof*; then *Submit claim on testnet*. The transaction is built, simulated (the proof is verified on-chain via BN254 during simulation), signed in Freighter, and sent. A second attempt with the same membership fails with `NullifierAlreadySpent`.
+- **Copy the CLI command** the page prints and run it with the Stellar CLI.
+
+The wallet submission uses `@stellar/stellar-sdk` (contract client) + `@stellar/freighter-api`, loaded from a CDN; the CLI path is the fully scripted/verified one.
 
 ## Security notes & honest status
 

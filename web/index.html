@@ -60,6 +60,10 @@
       <span class="badge">Client-side proving</span>
       <span class="badge">Nullifier double-spend guard</span>
     </div>
+    <div id="walletBar" style="display:flex;align-items:center;gap:12px;margin-top:8px">
+      <button id="connect" style="width:auto;margin:0;padding:9px 16px;font-size:13px">Connect Freighter wallet</button>
+      <span id="walletStatus" class="muted">Not connected — you can still prove + use the CLI command.</span>
+    </div>
   </header>
 
   <div class="card">
@@ -97,6 +101,11 @@
     <pre id="r-cmd"></pre>
     <label>Soroban-encoded proof (<span class="pill">--proof</span> argument):</label>
     <pre id="r-proof"></pre>
+
+    <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:6px">
+      <button id="submit" disabled>Submit claim on testnet with Freighter</button>
+      <div id="submitLog" class="log" style="margin-top:12px"></div>
+    </div>
   </div>
 
   <p class="muted">Contract <code id="contractId"></code> on Stellar testnet ·
@@ -104,6 +113,6 @@
 </div>
 
 <script src="snarkjs.min.js"></script>
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
