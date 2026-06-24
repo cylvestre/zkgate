@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>zkGate — anonymous allowlist claims on Stellar</title>
+<style>
+  :root {
+    --bg: #0b0f1a; --panel: #131a2b; --panel2: #1b2438; --line: #2a3650;
+    --txt: #e6ecf7; --dim: #8b9bb8; --accent: #7c5cff; --accent2: #19c8a0;
+    --warn: #ffb454; --err: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: radial-gradient(1200px 600px at 80% -10%, #182142, #0b0f1a 60%), var(--bg);
+    color: var(--txt); font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
+  header h1 { margin: 0 0 4px; font-size: 28px; letter-spacing: -0.5px; }
+  header h1 .zk { color: var(--accent); }
+  header p { margin: 0; color: var(--dim); }
+  .badges { margin: 14px 0 26px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge { font-size: 12px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--dim); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+  .card h2 { margin: 0 0 14px; font-size: 16px; }
+  .step { color: var(--accent); font-weight: 700; margin-right: 6px; }
+  label { display: block; font-size: 13px; color: var(--dim); margin: 12px 0 6px; }
+  select, input {
+    width: 100%; padding: 11px 12px; background: var(--panel2); border: 1px solid var(--line);
+    border-radius: 9px; color: var(--txt); font-size: 14px; font-family: inherit;
+  }
+  .row { display: flex; gap: 14px; } .row > div { flex: 1; }
+  button {
+    margin-top: 18px; width: 100%; padding: 13px; border: none; border-radius: 10px; cursor: pointer;
+    background: linear-gradient(90deg, var(--accent), #5b7cff); color: white; font-size: 15px; font-weight: 600;
+  }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  pre {
+    background: #0a0e18; border: 1px solid var(--line); border-radius: 9px; padding: 14px;
+    overflow-x: auto; font-size: 12.5px; color: #b9c6df; white-space: pre-wrap; word-break: break-all;
+  }
+  .log { font-size: 13px; }
+  .log .ok { color: var(--accent2); } .log .err { color: var(--err); } .log .warn { color: var(--warn); }
+  .kv { display: grid; grid-template-columns: 130px 1fr; gap: 6px 14px; font-size: 13px; }
+  .kv .k { color: var(--dim); } .kv .v { color: var(--txt); word-break: break-all; }
+  .hidden { display: none; }
+  .muted { color: var(--dim); font-size: 13px; }
+  a { color: var(--accent2); }
+  .pill { display:inline-block; font-size:11px; padding:2px 8px; border-radius:6px; background:#23304b; color:#9fb2d6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span class="zk">zk</span>Gate</h1>
+    <p>Prove you are on an allowlist — and claim a payout — without revealing <em>which</em> member you are.</p>
+    <div class="badges">
+      <span class="badge">Circom + Groth16</span>
+      <span class="badge">BN254 on Soroban</span>
+      <span class="badge">Client-side proving</span>
+      <span class="badge">Nullifier double-spend guard</span>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2><span class="step">1</span> Choose your secret identity &amp; recipient</h2>
+    <p class="muted">In a real deployment you would hold your own <code>(nullifier, secret)</code>. For this demo, pick one of the
+      allowlist members. Your secrets stay in this browser — only the proof and a one-time nullifier are revealed.</p>
+    <div class="row">
+      <div>
+        <label>Allowlist member (private — never sent)</label>
+        <select id="member"></select>
+      </div>
+      <div>
+        <label>Payout recipient (Stellar G… address)</label>
+        <input id="recipient" placeholder="G..." />
+      </div>
+    </div>
+    <button id="prove">Generate zero-knowledge proof in-browser</button>
+  </div>
+
+  <div class="card" id="logCard">
+    <h2><span class="step">2</span> Proving</h2>
+    <div id="log" class="log"><span class="muted">Waiting…</span></div>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <h2><span class="step">3</span> Public output &amp; on-chain claim</h2>
+    <p class="muted">These are the only things revealed on-chain. Notice the member index is <b>not</b> among them.</p>
+    <div class="kv">
+      <div class="k">Merkle root</div><div class="v" id="r-root"></div>
+      <div class="k">Nullifier hash</div><div class="v" id="r-null"></div>
+      <div class="k">Recipient field</div><div class="v" id="r-recip"></div>
+      <div class="k">Local verify</div><div class="v" id="r-verify"></div>
+    </div>
+    <label>Ready-to-run claim command (verifies the proof on-chain via BN254):</label>
+    <pre id="r-cmd"></pre>
+    <label>Soroban-encoded proof (<span class="pill">--proof</span> argument):</label>
+    <pre id="r-proof"></pre>
+  </div>
+
+  <p class="muted">Contract <code id="contractId"></code> on Stellar testnet ·
+    <a id="explorer" target="_blank" rel="noopener">view on stellar.expert</a></p>
+</div>
+
+<script src="snarkjs.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

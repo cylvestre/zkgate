@@ -1,0 +1,33 @@
+{
+  "name": "zkgate",
+  "version": "0.1.0",
+  "description": "Anonymous, compliant allowlist claims on Stellar — Circom/Groth16 proofs verified on-chain via Soroban BN254 host functions.",
+  "type": "commonjs",
+  "scripts": {
+    "setup": "bash scripts/01_setup.sh",
+    "allowlist": "node scripts/allowlist.mjs 8",
+    "prove": "node scripts/prove.mjs",
+    "export": "node scripts/export_soroban.mjs",
+    "web": "node scripts/build_web.mjs",
+    "deploy": "bash scripts/02_deploy.sh",
+    "claim": "bash scripts/03_claim.sh",
+    "test": "cd contracts/zkgate && cargo test"
+  },
+  "keywords": [
+    "stellar",
+    "soroban",
+    "zero-knowledge",
+    "zk",
+    "groth16",
+    "circom",
+    "bn254",
+    "privacy"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "circomlib": "^2.0.5",
+    "circomlibjs": "^0.1.7",
+    "ffjavascript": "^0.3.1",
+    "snarkjs": "^0.7.6"
+  }
+}

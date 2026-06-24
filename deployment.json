@@ -1,0 +1,17 @@
+{
+  "network": "testnet",
+  "network_passphrase": "Test SDF Network ; September 2015",
+  "rpc_url": "https://soroban-testnet.stellar.org",
+  "zkgate_contract_id": "CA4N4RTHBLSQ3S27UV7OZ3BCPP5LEAMQ7BOMCXHCZJ7UH5GH2KM5PNXY",
+  "wasm_hash": "ec27ed1e306f75cc867a3f4f55629735c3f892d9b2df37510abc70649774fa61",
+  "native_token_sac": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "admin": "GDYUCFR4TCORRNT46RL6RIY237CRXU3VJU2QO34CV2LKLGMVP7SYH76E",
+  "demo_recipient": "GDFYJLZ24VOXGXZJ23M234RBSZLZNASWQSP7XSQELINK4UQQKK3BSK4R",
+  "per_claim_amount_stroops": "10000000",
+  "transactions": {
+    "deploy": "https://stellar.expert/explorer/testnet/tx/ede2363f7b798bde5a369ab2370b53fb5f6d15759feb53ae67355b207cbd69d5",
+    "initialize": "https://stellar.expert/explorer/testnet/tx/047fc8e2fba445395f241aac8792fae01dd6d8cfcb22b41a8ee29a1ffb106bcb",
+    "anonymous_claim": "https://stellar.expert/explorer/testnet/tx/6fec240df344282ba32c933b8ca93730aba3575599a2ff8c890c9769ba481966"
+  },
+  "explorer": "https://stellar.expert/explorer/testnet/contract/CA4N4RTHBLSQ3S27UV7OZ3BCPP5LEAMQ7BOMCXHCZJ7UH5GH2KM5PNXY"
+}
